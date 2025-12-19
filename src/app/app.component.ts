@@ -1,4 +1,4 @@
-import { Component, ViewChild  } from '@angular/core'
+import { Component, inject, ViewChild  } from '@angular/core'
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router'
 import { MatCardModule } from '@angular/material/card'
 import { MatIconModule } from '@angular/material/icon'
@@ -8,6 +8,10 @@ import { MatSidenavModule } from '@angular/material/sidenav'
 import { NgStyle } from '@angular/common'
 import { Title } from '@angular/platform-browser'
 
+
+import { UserService } from './services/user.service'; 
+
+import { AuthService } from './services/auth.service';
 @Component({
     selector: 'app-root',
     standalone: true,
@@ -31,12 +35,13 @@ export class AppComponent {
 
   @ViewChild('sidenav', { static: true }) sidenav: any
 
-  constructor(
-    private router: Router,
-    private titleService: Title
-  ) {
+  private router = inject(Router)
+  private titleService = inject(Title)
+  private auth = inject(AuthService)
+
     // Check if the user is logged in
-    // this.isLoggedIn = localStorage.getItem('LoggedInToken') ? true : false
+  constructor(){
+    this.isLoggedIn = this.auth.isLoggedIn() ? true : false
   }
 
   ngOnInit(): void {

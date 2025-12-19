@@ -1,0 +1,23 @@
+// ทำให้ไอคอนมีขนาดใหญ่และจัดกึ่งกลาง
+.alert-icon {
+  font-size: 80px !important; // ทำให้ไอคอนใหญ่กว่าเดิม
+  height: 80px !important;
+  width: 80px !important;
+  line-height: 80px !important; // จัดให้ข้อความในไอคอนอยู่ตรงกลาง
+  margin-bottom: 10px; // เพิ่มระยะห่างด้านล่าง
+}
+
+// ตกแต่งคอนเทนเนอร์เพื่อให้คล้าย SweetAlert2
+.alert-dialog-container {
+  padding: 10px 20px;
+}
+
+// ปรับปรุงปุ่มให้สวยงามขึ้น
+mat-dialog-actions button {
+  min-width: 120px;
+  font-weight: bold;
+}
+
+// ***การปรับแต่ง Mat-Dialog Panel โดยตรง (อาจจะต้องเพิ่ม CSS ในไฟล์ Global Stylesheet หรือใช้เทคนิคอื่น)***
+/* หากต้องการปรับแต่ง Mat-dialog-panel ให้มีขอบมนและเงาที่ชัดเจน */
+/* อาจจะต้องใช้ PanelClass ในการเปิด Dialog แทน */

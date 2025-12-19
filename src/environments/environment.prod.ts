@@ -1,7 +1,7 @@
 export const environment = {
     production: true,
-    dotnet_api_url: 'http://localhost:8888/api/',
-    dotnet_api_url_image: 'http://localhost:8888/wwwroot/uploads/',
+    dotnet_api_url: 'https://dotnetstockapirender-g09c.onrender.com/api/',
+    dotnet_api_url_image: 'https://dotnetstockapirender-g09c.onrender.com/uploads/',
     base_url: '',
     token: '',
     version: '1.0',

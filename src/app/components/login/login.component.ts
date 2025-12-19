@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core'
+import { Component, Inject, OnInit, inject } from '@angular/core'
 import { Router } from '@angular/router'
 import { FormGroup, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms'
 import { MatIconButton, MatButton } from '@angular/material/button'
@@ -6,10 +6,14 @@ import { MatIcon } from '@angular/material/icon'
 import { MatInput } from '@angular/material/input'
 import { MatFormField, MatLabel, MatSuffix } from '@angular/material/form-field';
 import { MatCard, MatCardImage, MatCardHeader, MatCardTitle, MatCardContent, MatCardActions } from '@angular/material/card'
+import { MatDialog } from '@angular/material/dialog'
 import { Meta } from '@angular/platform-browser'
 
 // Import user service
 import { UserService } from '../../services/user.service'
+
+import { AuthService } from '../../services/auth.service'
+import { AlertDialogComponent } from '../alert-dialog/alert-dialog.component'
 
 @Component({
     selector: 'app-login',
@@ -54,13 +58,13 @@ export class LoginComponent implements OnInit {
 
   // สำหรับซ่อนแสดง password
   hide = true
-
-  constructor(
-    private router: Router,
-    private formBuilder: FormBuilder,
-    private meta: Meta,
-    private http: UserService,
-) {}
+  
+  private meta = inject(Meta)
+  private http = inject(UserService)
+  private router = inject(Router)
+  private formBuilder = inject(FormBuilder)
+  private auth = inject(AuthService)
+  private dialog = inject(MatDialog)
 
   ngOnInit() {
 
@@ -69,9 +73,14 @@ export class LoginComponent implements OnInit {
 
     // กำหนดค่าให้กับ Form
     this.loginForm = this.formBuilder.group({
-      username: ['', [Validators.required, Validators.minLength(3)]], // iamsamit
-      password: ['', [Validators.required, Validators.minLength(8)]], // Samit@1234
+      username: ['user1', [Validators.required, Validators.minLength(3)]], // iamsamit
+      password: ['User1@1234', [Validators.required, Validators.minLength(8)]], // Samit@1234
     })
+
+
+    if (this.auth.isLoggedIn()){
+      window.location.href = '/dashboard'
+    }
   }
 
   // ฟังก์ชัน Submit สำหรับ Login
@@ -88,10 +97,46 @@ export class LoginComponent implements OnInit {
       // เรียกใช้งาน Service สำหรับ Login
       this.http.Login(this.userData).subscribe({
         next: (data: any) => {
-          console.log(data)
+          if(data.token != null){
+            
+            this.dialog.open(AlertDialogComponent, {
+              data: {
+                title: 'ยินดีตอนรับเข้าสู่ระบบ',
+                icon: 'check_circle',
+                iconColor: 'green',
+                subtitle: 'กำลังเปลี่ยนไปยังหน้าหลัก',
+              },
+              disableClose: true,
+              panelClass: 'sweet-alert-dialog-panel',
+            })
+            
+            this.userLogin ={
+              "username": data.userData.userName,
+              "email": data.userData.email,
+              "role": data.userData.roles[0],
+              "token": data.token
+            }
+
+            this.auth.setUser(this.userLogin)
+            
+            setTimeout(() => {
+              window.location.href = '/dashboard'
+            }, 2000)
+          }
+          // console.log(data)
         },
         error: (error) => {
           console.log(error)
+           this.dialog.open(AlertDialogComponent, {
+              data: {
+                title: 'มีข้อผิดพลาด',
+                icon: 'error',
+                iconColor: 'red',
+                subtitle: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง',
+              },
+              disableClose: true,
+              panelClass: 'sweet-alert-dialog-panel',
+            })
         }
       })
 

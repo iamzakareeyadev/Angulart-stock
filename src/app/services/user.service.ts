@@ -2,7 +2,7 @@ import { Observable } from 'rxjs'
 import { HttpClient, HttpHeaders } from '@angular/common/http'
 import { Injectable } from '@angular/core'
 import { environment } from '../../environments/environment'
-import { UserModelLogin, UserModelRegister  } from '../models/user.model'
+import { UserModelLogin, UserModelRegister } from '../models/user.model'
 
 @Injectable({
   providedIn: 'root'
